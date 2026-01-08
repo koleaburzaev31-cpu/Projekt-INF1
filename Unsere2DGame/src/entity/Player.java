@@ -1,0 +1,93 @@
+package entity;
+
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+
+import javax.imageio.ImageIO;
+
+import main.GamePanel;
+import main.KeyBinds;
+
+public class Player extends Entity {
+	
+	GamePanel gp;
+	KeyBinds keyH;
+	
+	public Player(GamePanel gp, KeyBinds keyH) {
+		
+		this.gp = gp;
+		this.keyH = keyH;
+		
+		setDefaultValues();
+		getPlayerImage();
+		
+	}
+	public void setDefaultValues() {
+		
+		x = 100;
+		y = 100;
+		speed = 4;
+		direction = "down";
+	}
+	public void getPlayerImage() {
+		
+		try {
+			
+			Stop1 = ImageIO.read(getClass().getResourceAsStream("/player/Stop1.png"));
+			Stop2 = ImageIO.read(getClass().getResourceAsStream("/player/Stop2.png"));
+			Stop3 = ImageIO.read(getClass().getResourceAsStream("/player/Stop3.png"));
+			Stop4 = ImageIO.read(getClass().getResourceAsStream("/player/Stop4.png"));
+			Walk1 = ImageIO.read(getClass().getResourceAsStream("/player/Walk1.png"));
+			Walk2 = ImageIO.read(getClass().getResourceAsStream("/player/Walk2.png"));
+			Walk3 = ImageIO.read(getClass().getResourceAsStream("/player/Walk3.png"));
+			Walk4 = ImageIO.read(getClass().getResourceAsStream("/player/Walk4.png"));
+			Walk5 = ImageIO.read(getClass().getResourceAsStream("/player/Walk5.png"));
+			Walk6 = ImageIO.read(getClass().getResourceAsStream("/player/Walk6.png"));
+			
+		}catch(IOException e) {
+			e.printStackTrace();
+		}
+	}
+	public void update() {
+		if(keyH.upPressed == true) {
+			direction = "up";
+			y -= speed;
+			}
+		else if(keyH.downPressed == true) {
+			direction = "down";
+			y += speed;
+		}
+		else if(keyH.leftPressed == true) {
+			direction = "left";
+			x -= speed;
+		}
+		else if(keyH.rightPressed == true) {
+			direction = "right";
+			x += speed;
+		}
+}
+	public void draw(Graphics2D g2) {
+		//g2.setColor(Color.black);	
+		//g2.fillRect(x, y, gp.tileSize, gp.tileSize);
+		
+		BufferedImage image = null;
+		
+		switch(direction) {
+		case "up":
+			image = Stop1;
+			break;
+		case "down":
+			image = Stop2;
+			break;
+		case "left":
+			image = Walk2;
+			break;
+		case "right":
+			image = Walk1;
+			break;
+		}
+		g2.drawImage(image, x ,y ,gp.tileSize, gp.tileSize, null);
+	}
+}

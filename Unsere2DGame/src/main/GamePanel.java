@@ -16,10 +16,10 @@ public class GamePanel extends JPanel implements Runnable{
 	final int scale = 6;
 	
 	public final int tileSize = originalTileSize * scale; // 48x48 tile
-	final int maxScreenCol = 24;
-	final int maxScreenRow = 22;
+	final int maxScreenCol = 8;
+	final int maxScreenRow = 8;
 	final int screenWidth = tileSize * maxScreenCol; // 768 Pixels
-	final int screenHeight = tileSize * maxScreenRow; // 576 Pixels
+	public final int screenHeight = tileSize * maxScreenRow; // 576 Pixels
 	
 // FPS
 	int FPS = 60;
